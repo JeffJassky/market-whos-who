@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f5f5f7">
+<title>Who's who at the Market</title><link rel="stylesheet" href="style.css"></head><body>
+<header id="hdr">
+  <div class="wrap">
+    <div class="row1"><h1>Who's who</h1><button id="export" class="pill">Export</button></div>
+    <div class="row2">
+      <div class="seg" role="tablist"><button data-tab="people" class="on">People</button><button data-tab="animals">Animals</button></div>
+      <button id="jump" class="link small">Jump to unnamed ↓</button>
+    </div>
+    <div class="prog"><div class="track"><div id="bar"></div></div><span id="ptxt"></span></div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="help" class="note">
+    <p><b>Hi Kaleigh.</b> Tap anyone you recognize and type their name. Add a short note if it helps, like “sells jewelry” or “Adam’s niece.” Skip anyone you don’t know.</p>
+    <p class="muted">Your answers save automatically on this device. When you’re done, tap Export and send the file back.</p>
+    <button id="hide" class="pill light">Got it</button>
+  </section>
+  <section><div class="shead"><h2>Named</h2><span id="cn" class="muted"></span></div><div id="gNamed" class="grid"></div><p id="noneNamed" class="empty muted">No one named yet. Names you add will show up here.</p></section>
+  <section id="secU"><div class="shead"><h2>Not named yet</h2><span id="cu" class="muted"></span></div><div id="gUn" class="grid"></div><p id="noneUn" class="empty muted">Everyone here has a name. Nice work.</p></section>
+</main>
+
+<div id="ov" class="overlay" hidden>
+  <div id="dlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="dtitle">
+    <div class="sbar">
+      <button id="prev" class="icon" aria-label="Previous">‹</button>
+      <span id="dtitle" class="muted"></span>
+      <button id="next" class="icon" aria-label="Next">›</button>
+      <button id="x" class="icon close" aria-label="Close">✕</button>
+    </div>
+    <div id="photos" class="photos"></div>
+    <form id="form" class="form" autocomplete="off">
+      <input id="nm" class="field" enterkeyhint="next" autocapitalize="words" spellcheck="false">
+      <textarea id="cx" class="field" rows="2" placeholder="Note (optional)"></textarea>
+      <div class="actions">
+        <button type="button" id="excl" class="link"></button>
+        <button type="submit" class="pill">Next</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="exp" class="overlay" hidden>
+  <div class="sheet small" role="dialog" aria-modal="true">
+    <div class="sbar"><span class="muted">Export</span><button id="ex" class="icon close" aria-label="Close">✕</button></div>
+    <div class="form">
+      <p id="stat"></p>
+      <input id="who" class="field" placeholder="Your name (optional)" autocomplete="name">
+      <button id="share" class="pill wide">Send or save file</button>
+      <button id="copy" class="pill light wide">Copy as text</button>
+      <p id="msg" class="muted"></p>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script></body></html>

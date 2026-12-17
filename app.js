@@ -4,6 +4,7 @@ let D, tab = "people", cur = null, L = JSON.parse(localStorage.getItem(KEY) || "
 const save = () => localStorage.setItem(KEY, JSON.stringify(L));
 const ent = c => L[c.id] || (L[c.id] = {});
 const nameOf = c => { const e = L[c.id]; return e && e.name !== undefined ? e.name : c.prefill || ""; };
+const noteOf = c => { const e = L[c.id]; return e && e.context !== undefined ? e.context : c.note || ""; };
 const isNamed = c => nameOf(c).trim() !== "", isExcl = c => !!(L[c.id] && L[c.id].excluded);
 const src = (c, i) => `img/${c.id[0]}/${i}.jpg`;
 const byId = {};
@@ -45,7 +46,7 @@ function openCard(c, list) {
   $("#prev").disabled = i <= 0; $("#next").disabled = i >= nav.length - 1; title();
   $("#photos").innerHTML = c.thumbs.map(t => `<img src="${src(c, t)}" alt="">`).join(""); $("#photos").scrollTop = 0;
   const nm = $("#nm"); nm.value = nameOf(c); nm.placeholder = tab === "animals" ? "Name, or what kind of animal" : "Name";
-  $("#cx").value = (L[c.id] || {}).context || "";
+  $("#cx").value = noteOf(c);
   $("#excl").textContent = isExcl(c) ? "Include in book" : "Leave out of book";
   if ($("#ov").hidden) { $("#ov").hidden = false; document.body.classList.add("lock"); }
   if (fine) nm.focus({ preventScroll: true });
@@ -104,7 +105,7 @@ function buildExport() {
   const who = $("#who").value.trim(); localStorage.who = who;
   const rows = [...D.people, ...D.animals].map(c => {
     const e = L[c.id] || {}, name = nameOf(c).trim();
-    return { id: c.id, kind: c.id[0] === "p" ? "person" : "animal", name, context: (e.context || "").trim(), include_in_book: !!name && !e.excluded, prefilled_name: c.prefill || "", detection_ids: c.members };
+    return { id: c.id, kind: c.id[0] === "p" ? "person" : "animal", name, context: noteOf(c).trim(), include_in_book: !!name && !e.excluded, prefilled_name: c.prefill || "", detection_ids: c.members };
   }).filter(r => r.name || r.context || L[r.id]);
   return { exported_at: new Date().toISOString(), labeled_by: who, named_people: rows.filter(r => r.kind === "person" && r.name).length, named_animals: rows.filter(r => r.kind === "animal" && r.name).length, entries: rows };
 }
